@@ -1241,6 +1241,35 @@ footer {
         </div>
       </div>
 
+
+    <div class="project-card" data-project="evaluationFournisseur" onclick="openModal('evaluationFournisseur')">
+      <div class="project-thumb thumb-blue"></div>
+      <div class="project-body">
+        <div class="project-role">Full Stack Developer</div>
+        <h3 class="project-name"
+            data-fr="Application de Gestion d’Évaluations des Fournisseurs"
+            data-en="Supplier Evaluation Management Application">
+          Application de Gestion d’Évaluations des Fournisseurs
+        </h3>
+        <p class="project-desc"
+          data-fr="Application Web permettant de centraliser, automatiser et suivre les évaluations des fournisseurs, avec des outils de classification, d'analyse des performances et de gestion des plans d'actions."
+          data-en="Web application for centralizing, automating and tracking supplier evaluations, with tools for classification, performance analysis and action plan management.">
+          Application Web permettant de centraliser, automatiser et suivre les évaluations des fournisseurs, avec des outils de classification, d'analyse des performances et de gestion des plans d'actions.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">PHP</span>
+          <span class="tech-pill">CodeIgniter 4</span>
+          <span class="tech-pill">PostgreSQL</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">Bootstrap</span>
+        </div>
+        <button class="btn-detail" data-fr="Voir les détails →" data-en="View details →">
+          Voir les détails →
+        </button>
+      </div>
+    </div>
+
+
     </div>
   </div>
 </section>
@@ -1344,6 +1373,109 @@ const PROJECTS = {
       en: ['Multi-platform sync', 'Access security', 'Real-time notifications', 'Containerized architecture']
     }
   },
+  evaluationFournisseur: {
+  emoji: '📊',
+  thumbClass: 'thumb-blue',
+  role: { fr: 'Développeur Full Stack', en: 'Full Stack Developer' },
+  name: {
+    fr: 'Application de Gestion d’Évaluations des Fournisseurs',
+    en: 'Supplier Evaluation Management Application'
+  },
+  duration: { fr: '3 mois', en: '3 months' },
+  desc: {
+    fr: "Conception et développement d'une application Web destinée à la gestion et au suivi des évaluations des fournisseurs au sein du Groupe BASAN. La solution centralise les évaluations réalisées par différents départements, automatise le calcul des notes et propose des outils de suivi, de comparaison et d'analyse des performances des fournisseurs.",
+    en: "Design and development of a web application dedicated to supplier evaluation management and monitoring within Groupe BASAN. The solution centralizes evaluations from different departments, automates scoring and provides tools for supplier performance tracking, comparison and analysis."
+  },
+  tech: [
+    'PHP',
+    'CodeIgniter 4',
+    'PostgreSQL',
+    'JavaScript',
+    'jQuery',
+    'Bootstrap',
+    'Git',
+    'LDAP / Active Directory',
+    'Cron',
+    'Dompdf',
+    'PhpSpreadsheet'
+  ],
+  gallery: [
+    {
+      image: "image/projet/evaluation/classement.jpg",
+      label: "Classement Fournisseurs"
+    },
+    {
+      image: "image/projet/evaluation/dashboard.jpg",
+      label: "Dashboard"
+    },
+    {
+      image: "image/projet/evaluation/image1.png",
+      label: "Évaluation & Classification"
+    },
+    {
+      image: "image/projet/evaluation/pda.jpg",
+      label: "Plan d'Actions (PDA)"
+    }
+  ],
+  objectives: {
+    fr: [
+      'Centraliser les évaluations des fournisseurs',
+      'Dématérialiser et automatiser le processus d’évaluation',
+      'Faciliter le suivi et la comparaison des performances',
+      'Améliorer la traçabilité et la fiabilité des données',
+      'Mettre en place un suivi des plans d’actions (PDA)'
+    ],
+    en: [
+      'Centralize supplier evaluations',
+      'Digitize and automate the evaluation process',
+      'Facilitate performance tracking and comparison',
+      'Improve data traceability and reliability',
+      'Implement action plan monitoring'
+    ]
+  },
+  features: {
+    fr: [
+      'Gestion des fournisseurs et des divisions',
+      'Évaluations multi-départements',
+      'Calcul automatique des scores',
+      'Dashboard et statistiques de performance',
+      'Classification des fournisseurs',
+      'Gestion et suivi des plans d’actions (PDA)',
+      'Exportation Excel et PDF',
+      'Authentification via Active Directory',
+      'Notifications et relances automatiques'
+    ],
+    en: [
+      'Supplier and division management',
+      'Multi-department evaluations',
+      'Automated scoring',
+      'Performance dashboard and statistics',
+      'Supplier classification',
+      'Action plan management and tracking',
+      'Excel and PDF exports',
+      'Active Directory authentication',
+      'Automated notifications and reminders'
+    ]
+  },
+  challenges: {
+    fr: [
+      'Centralisation de données provenant de plusieurs départements',
+      'Automatisation du calcul et de la classification des fournisseurs',
+      'Gestion des droits d’accès selon les rôles',
+      'Traçabilité des modifications et historique des évaluations',
+      'Synchronisation des données fournisseurs avec Sage X3',
+      'Automatisation des notifications et des relances'
+    ],
+    en: [
+      'Centralizing data from multiple departments',
+      'Automating supplier scoring and classification',
+      'Role-based access control',
+      'Tracking modifications and evaluation history',
+      'Supplier data synchronization with Sage X3',
+      'Automating notifications and reminders'
+    ]
+  }
+},
   glpi: {
     emoji: '📊',
     thumbClass: 'thumb-blue',
@@ -1356,7 +1488,7 @@ const PROJECTS = {
     },
     tech: ['React', 'Spring Boot', 'SQLite', 'API REST GLPI', 'JavaScript', 'Git'],
     gallery: [
-      { image: 'image/projet/glpi/image1.png', label: 'Dashboard' },
+      { image: 'image/projet/glpi/image1.jpeg', label: 'Dashboard' },
       { image: 'image/projet/glpi/image2.png', label: 'Analyse Tickets' },
       { image: 'image/projet/glpi/image3.png', label: 'Calcul des coûts' },
       { image: 'image/projet/glpi/image4.png', label: 'Analyse Assets' }
@@ -1416,10 +1548,12 @@ const PROJECTS = {
     },
     tech: ['Python', 'Django', 'PostgreSQL', 'PostGIS', 'Git'],
     gallery: [
+      { image: 'image/projet/mlunch/image2.png', label: 'Connexion' },
       { image: 'image/projet/mlunch/image1.png', label: 'Accueil' },
       { image: 'image/projet/mlunch/image4.png', label: 'Restaurants' },
       { image: 'image/projet/mlunch/image6.png', label: 'Commandes' },
-      { image: 'image/projet/mlunch/image7.png', label: 'Livraison' }
+      { image: "image/projet/mlunch/panier.png","label": "Panier"},
+      { image: 'image/projet/mlunch/image8.png', label: 'Livraison' }
     ],
     objectives: {
       fr: ['Gestion des commandes', 'Optimisation des parcours', 'Analyse géospatiale'],
