@@ -793,6 +793,15 @@ footer {
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a i {
+  font-size: 0.95rem;
+}
 
 </style>
 </head>
@@ -819,14 +828,47 @@ footer {
     </svg>
   </div>
 
-  <ul class="nav-links">
-    <li><a href="#hero" data-fr="Accueil" data-en="Home">Accueil</a></li>
-    <li><a href="#about" data-fr="À Propos" data-en="About">À Propos</a></li>
-    <li><a href="#education" data-fr="Formation" data-en="Education">Formation</a></li>
-    <li><a href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a></li>
-    <li><a href="#projects" data-fr="Projets" data-en="Projects">Projets</a></li>
-    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
-  </ul>
+  <!-- À inclure dans ton <head> si ce n'est pas déjà fait -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<ul class="nav-links">
+  <li>
+    <a href="#hero">
+      <i class="fa-solid fa-house"></i>
+      <span data-fr="Accueil" data-en="Home">Accueil</span>
+    </a>
+  </li>
+  <li>
+    <a href="#about">
+      <i class="fa-solid fa-user"></i>
+      <span data-fr="À Propos" data-en="About">À Propos</span>
+    </a>
+  </li>
+  <li>
+    <a href="#education">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span data-fr="Formation" data-en="Education">Formation</span>
+    </a>
+  </li>
+  <li>
+    <a href="#skills">
+      <i class="fa-solid fa-code"></i>
+      <span data-fr="Compétences" data-en="Skills">Compétences</span>
+    </a>
+  </li>
+  <li>
+    <a href="#projects">
+      <i class="fa-solid fa-folder-open"></i>
+      <span data-fr="Projets" data-en="Projects">Projets</span>
+    </a>
+  </li>
+  <li>
+    <a href="#contact">
+      <i class="fa-solid fa-envelope"></i>
+      <span data-fr="Contact" data-en="Contact">Contact</span>
+    </a>
+  </li>
+</ul>
 
   <div class="nav-controls">
     <!-- Language Toggle -->
