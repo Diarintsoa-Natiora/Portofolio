@@ -802,6 +802,12 @@ footer {
 .nav-links a i {
   font-size: 0.95rem;
 }
+.terminal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
 
 </style>
 </head>
@@ -945,12 +951,13 @@ footer {
     <div class="hero-right reveal" style="transition-delay:0.15s">
       <div class="hero-terminal">
         <div class="terminal-header">
-    <div class="terminal-action-left">
-      <span class="terminal-icon">⚡</span>
-      <span class="terminal-title">natiora-profile.json</span>
-    </div>
-    <span class="terminal-env">prod</span>
-  </div>
+          <div class="terminal-action-left">
+            <span class="terminal-icon" aria-hidden="true">
+              <i class="fa-solid fa-file-code"></i>
+            </span>
+            <span class="terminal-title">natiora-profile.json</span>
+          </div>
+        </div>
         <div class="terminal-body" id="terminal">
           <span class="t-bracket">{</span><br>
           &nbsp;&nbsp;<span class="t-key">"name"</span><span class="t-bracket">: </span><span class="t-string">"ANDRIANASOLO Natiora"</span><span class="t-bracket">,</span><br>
