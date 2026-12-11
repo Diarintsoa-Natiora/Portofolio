@@ -1061,6 +1061,17 @@ display: flex;
   text-align: center;
   line-height: 1;
 }
+.mobile-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mobile-menu a i {
+  width: 1.1rem;
+  text-align: center;
+  line-height: 1;
+}
 </style>
 </head>
 <body>
@@ -1149,12 +1160,42 @@ display: flex;
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <ul>
-    <li><a href="#hero" onclick="closeMenu()" data-fr="Accueil" data-en="Home">Accueil</a></li>
-    <li><a href="#about" onclick="closeMenu()" data-fr="À Propos" data-en="About">À Propos</a></li>
-    <li><a href="#education" onclick="closeMenu()" data-fr="Formation" data-en="Education">Formation</a></li>
-    <li><a href="#skills" onclick="closeMenu()" data-fr="Compétences" data-en="Skills">Compétences</a></li>
-    <li><a href="#projects" onclick="closeMenu()" data-fr="Projets" data-en="Projects">Projets</a></li>
-    <li><a href="#contact" onclick="closeMenu()" data-fr="Contact" data-en="Contact">Contact</a></li>
+    <li>
+      <a href="#hero" onclick="closeMenu()">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <span data-fr="Accueil" data-en="Home">Accueil</span>
+      </a>
+    </li>
+    <li>
+      <a href="#about" onclick="closeMenu()">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <span data-fr="À Propos" data-en="About">À Propos</span>
+      </a>
+    </li>
+    <li>
+      <a href="#education" onclick="closeMenu()">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        <span data-fr="Formation" data-en="Education">Formation</span>
+      </a>
+    </li>
+    <li>
+      <a href="#skills" onclick="closeMenu()">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <span data-fr="Compétences" data-en="Skills">Compétences</span>
+      </a>
+    </li>
+    <li>
+      <a href="#projects" onclick="closeMenu()">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        <span data-fr="Projets" data-en="Projects">Projets</span>
+      </a>
+    </li>
+    <li>
+      <a href="#contact" onclick="closeMenu()">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <span data-fr="Contact" data-en="Contact">Contact</span>
+      </a>
+    </li>
   </ul>
 </div>
 
