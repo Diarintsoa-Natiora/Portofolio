@@ -1039,6 +1039,28 @@ display: flex;
   align-items: center;
   gap: 0.45rem;
 }
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.footer-links a i {
+  width: 1rem;
+  text-align: center;
+  line-height: 1;
+}
 </style>
 </head>
 <body>
@@ -1639,16 +1661,41 @@ display: flex;
         Développeur Full Stack diplômé de IT University Madagascar. Disponible pour des opportunités professionnelles et missions freelance.
       </p>
     </div>
-    <div class="footer-col">
-      <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
-      <ul class="footer-links">
-        <li><a href="#hero" data-fr="Accueil" data-en="Home">Accueil</a></li>
-        <li><a href="#about" data-fr="À Propos" data-en="About">À Propos</a></li>
-        <li><a href="#education" data-fr="Formation" data-en="Education">Formation</a></li>
-        <li><a href="#skills" data-fr="Compétences" data-en="Skills">Compétences</a></li>
-        <li><a href="#projects" data-fr="Projets" data-en="Projects">Projets</a></li>
-      </ul>
-    </div>
+   <div class="footer-col">
+  <h4 data-fr="Navigation" data-en="Navigation">Navigation</h4>
+  <ul class="footer-links">
+    <li>
+      <a href="#hero">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <span data-fr="Accueil" data-en="Home">Accueil</span>
+      </a>
+    </li>
+    <li>
+      <a href="#about">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <span data-fr="À Propos" data-en="About">À Propos</span>
+      </a>
+    </li>
+    <li>
+      <a href="#education">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        <span data-fr="Formation" data-en="Education">Formation</span>
+      </a>
+    </li>
+    <li>
+      <a href="#skills">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <span data-fr="Compétences" data-en="Skills">Compétences</span>
+      </a>
+    </li>
+    <li>
+      <a href="#projects">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        <span data-fr="Projets" data-en="Projects">Projets</span>
+      </a>
+    </li>
+  </ul>
+</div>
     <div class="footer-col" id="contact">
       <h4 data-fr="Contact" data-en="Contact">Contact</h4>
       <ul class="footer-links">
@@ -1835,6 +1882,7 @@ const PROJECTS = {
 },
   glpi: {
     emoji: '📊',
+    icon: 'fa-solid fa-chart-pie',
     thumbClass: 'thumb-blue',
     role: { fr: 'Développeur Full Stack', en: 'Full Stack Developer' },
     name: { fr: "Plateforme d'Analyse et de Reporting GLPI", en: 'GLPI Analytics & Reporting Platform' },
