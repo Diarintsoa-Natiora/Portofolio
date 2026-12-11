@@ -888,42 +888,77 @@ footer {
   line-height: 1.2;
 }
 /* Logo plus lisible et bien proportionné */
-.timeline-school-group {
+.timeline-card {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.school-logo {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  border-radius: 14px;
-  background: #FFFFFF;
-  padding: 7px;
-  border: 1px solid rgba(108, 99, 255, 0.25);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.timeline-card:hover .school-logo {
-  transform: scale(1.04);
+.timeline-card:hover {
+  transform: translateY(-3px);
   border-color: var(--accent-violet);
 }
 
-.timeline-top {
+/* Grand conteneur visuel du logo */
+.timeline-logo-box {
+  width: 160px;
+  height: 110px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid rgba(108, 99, 255, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-card:hover .timeline-logo-box {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(108, 99, 255, 0.28);
+}
+
+.timeline-card.is-mint-accent .timeline-logo-box {
+  border-color: rgba(0, 212, 170, 0.35);
+}
+
+.school-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Bloc texte à droite */
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.timeline-school {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent-violet);
+}
+
+.timeline-card.is-mint-accent .timeline-school {
+  color: var(--accent-mint);
 }
 
 .timeline-degree {
   margin: 0 0 0.5rem 0;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -932,38 +967,43 @@ footer {
   margin: 0;
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 72ch;
 }
 
-.timeline-dot.is-mint {
-  background: var(--accent-mint);
-  box-shadow: 0 0 10px rgba(0, 212, 170, 0.5);
+/* Adaptation mobile : logo au-dessus pour éviter d'écraser le texte */
+@media (max-width: 640px) {
+  .timeline-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-logo-box {
+    width: 82px;
+    height: 82px;
+  }
+}
+/* Mobile : carte en colonne + logo centré ou aligné à gauche */
+@media (max-width: 640px) {
+  .timeline-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .timeline-logo-box {
+    width: 140px;
+    height: 96px;
+  }
 }
 
-.timeline-card.is-mint-accent .timeline-school {
-  color: var(--accent-mint);
+/* Très petit écran (≤ 380px) : évite tout débordement horizontal */
+@media (max-width: 380px) {
+  .timeline-logo-box {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    aspect-ratio: 16 / 11;
+  }
 }
-
-/* Animation simple et propre : apparition au scroll + léger lift au survol */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.timeline-card {
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.timeline-card:hover {
-  transform: translateY(-3px);
-}
-
 </style>
 </head>
 <body>
@@ -1174,7 +1214,8 @@ footer {
   </div>
 </section>
 
-<section id="education">
+<!-- education -->
+ <section id="education">
   <div class="container">
     <div class="section-label">
       <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
@@ -1188,19 +1229,19 @@ footer {
       <article class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-card">
-          <div class="timeline-top">
-            <div class="timeline-school-group">
-              <img src="image/logo/itu-logo.png" alt="Logo IT University Madagascar" class="school-logo" onerror="this.style.display='none'">
-              <div>
-                <div class="timeline-school">IT University Madagascar</div>
-                <div class="timeline-period" data-fr="Décembre 2026 — En cours" data-en="December 2026 — Present">Décembre 2026 — En cours</div>
-              </div>
-            </div>
+          <div class="timeline-logo-box">
+            <img src="image/logo/itu-logo.png" alt="Logo IT University Madagascar" class="school-logo" onerror="this.style.display='none'">
           </div>
-          <h3 class="timeline-degree" data-fr="Master I en Informatique" data-en="Master's Year 1 (M1) in Computer Science">Master I en Informatique</h3>
-          <p class="timeline-desc" data-fr="Approfondissement en architecture logicielle, ingénierie des systèmes distribués, gestion de projets IT et technologies web avancées." data-en="Advanced studies in software architecture, distributed systems engineering, IT project management, and modern web technologies.">
-            Approfondissement en architecture logicielle, ingénierie des systèmes distribués, gestion de projets IT et technologies web avancées.
-          </p>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-school">IT University Madagascar</span>
+              <span class="timeline-period" data-fr="Décembre 2026 — En cours" data-en="December 2026 — Present">Décembre 2026 — En cours</span>
+            </div>
+            <h3 class="timeline-degree" data-fr="Master I en Informatique" data-en="Master's Year 1 (M1) in Computer Science">Master I en Informatique</h3>
+            <p class="timeline-desc" data-fr="Approfondissement en architecture logicielle, ingénierie des systèmes distribués, gestion de projets IT et technologies web avancées." data-en="Advanced studies in software architecture, distributed systems engineering, IT project management, and modern web technologies.">
+              Approfondissement en architecture logicielle, ingénierie des systèmes distribués, gestion de projets IT et technologies web avancées.
+            </p>
+          </div>
         </div>
       </article>
 
@@ -1208,19 +1249,19 @@ footer {
       <article class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-card">
-          <div class="timeline-top">
-            <div class="timeline-school-group">
-              <img src="image/logo/itu-logo.png" alt="Logo IT University Madagascar" class="school-logo" onerror="this.style.display='none'">
-              <div>
-                <div class="timeline-school">IT University Madagascar</div>
-                <div class="timeline-period" data-fr="Septembre 2023 — Novembre 2026" data-en="September 2023 — November 2026">Septembre 2023 — Novembre 2026</div>
-              </div>
-            </div>
+          <div class="timeline-logo-box">
+            <img src="image/logo/itu-logo.png" alt="Logo IT University Madagascar" class="school-logo" onerror="this.style.display='none'">
           </div>
-          <h3 class="timeline-degree" data-fr="Licence en Informatique — Option Développement" data-en="Bachelor's in Computer Science — Software Development Track">Licence en Informatique — Option Développement</h3>
-          <p class="timeline-desc" data-fr="Diplôme obtenu. Spécialisation en développement logiciel, bases de données, architectures web et systèmes d'information. Travaux pratiques sur des projets réels en équipe et soutenance de mémoire de fin d'études." data-en="Degree completed. Specialization in software development, databases, web architectures, and information systems. Hands-on work on real team projects and graduation thesis defense.">
-            Diplôme obtenu. Spécialisation en développement logiciel, bases de données, architectures web et systèmes d'information. Travaux pratiques sur des projets réels en équipe et soutenance de mémoire de fin d'études.
-          </p>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-school">IT University Madagascar</span>
+              <span class="timeline-period" data-fr="Septembre 2023 — Novembre 2026" data-en="September 2023 — November 2026">Septembre 2023 — Novembre 2026</span>
+            </div>
+            <h3 class="timeline-degree" data-fr="Licence en Informatique — Option Développement" data-en="Bachelor's in Computer Science — Software Development Track">Licence en Informatique — Option Développement</h3>
+            <p class="timeline-desc" data-fr="Diplôme obtenu. Spécialisation en développement logiciel, bases de données, architectures web et systèmes d'information. Travaux pratiques sur des projets réels en équipe et soutenance de mémoire de fin d'études." data-en="Degree completed. Specialization in software development, databases, web architectures, and information systems. Hands-on work on real team projects and graduation thesis defense.">
+              Diplôme obtenu. Spécialisation en développement logiciel, bases de données, architectures web et systèmes d'information. Travaux pratiques sur des projets réels en équipe et soutenance de mémoire de fin d'études.
+            </p>
+          </div>
         </div>
       </article>
 
@@ -1228,19 +1269,19 @@ footer {
       <article class="timeline-item reveal">
         <div class="timeline-dot is-mint"></div>
         <div class="timeline-card is-mint-accent">
-          <div class="timeline-top">
-            <div class="timeline-school-group">
-              <img src="image/logo/esca-logo.png" alt="Logo Lycée ESCA Antanimena" class="school-logo" onerror="this.style.display='none'">
-              <div>
-                <div class="timeline-school" data-fr="Lycée ESCA Antanimena — Madagascar" data-en="High School ESCA Antanimena — Madagascar">Lycée ESCA Antanimena — Madagascar</div>
-                <div class="timeline-period" data-fr="2022 — 2023" data-en="2022 — 2023">2022 — 2023</div>
-              </div>
-            </div>
+          <div class="timeline-logo-box">
+            <img src="image/logo/esca-logo.png" alt="Logo Lycée ESCA Antanimena" class="school-logo" onerror="this.style.display='none'">
           </div>
-          <h3 class="timeline-degree" data-fr="Baccalauréat Scientifique" data-en="Scientific Baccalaureate">Baccalauréat Scientifique</h3>
-          <p class="timeline-desc" data-fr="Mention obtenue avec orientation sciences et mathématiques. Bases solides en logique, algorithmique et sciences exactes." data-en="Diploma with distinction in science and mathematics track. Strong foundations in logic, algorithms, and exact sciences.">
-            Mention obtenue avec orientation sciences et mathématiques. Bases solides en logique, algorithmique et sciences exactes.
-          </p>
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-school" data-fr="Lycée ESCA Antanimena — Madagascar" data-en="High School ESCA Antanimena — Madagascar">Lycée ESCA Antanimena — Madagascar</span>
+              <span class="timeline-period" data-fr="2022 — 2023" data-en="2022 — 2023">2022 — 2023</span>
+            </div>
+            <h3 class="timeline-degree" data-fr="Baccalauréat Scientifique" data-en="Scientific Baccalaureate">Baccalauréat Scientifique</h3>
+            <p class="timeline-desc" data-fr="Mention obtenue avec orientation sciences et mathématiques. Bases solides en logique, algorithmique et sciences exactes." data-en="Diploma with distinction in science and mathematics track. Strong foundations in logic, algorithms, and exact sciences.">
+              Mention obtenue avec orientation sciences et mathématiques. Bases solides en logique, algorithmique et sciences exactes.
+            </p>
+          </div>
         </div>
       </article>
     </div>
