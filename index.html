@@ -1006,6 +1006,18 @@ footer {
     aspect-ratio: 16 / 11;
   }
 }
+.category-icon {
+display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.75rem auto;
+  border-radius: 12px;
+  background: var(--accent-violet-dim);
+  color: var(--accent-violet);
+  font-size: 1.25rem;
+}
 </style>
 </head>
 <body>
@@ -1303,8 +1315,10 @@ footer {
     <div class="skills-grid reveal">
       <!-- Backend -->
       <div class="skill-category">
-        <div class="category-icon">⚙️</div>
-        <div class="category-name">Backend</div>
+       <div class="category-icon" aria-hidden="true">
+        <i class="fa-solid fa-server"></i>
+      </div>
+      <div class="category-name">Backend</div>
         <div class="skills-logos">
           <div class="skill-item">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">
@@ -1351,7 +1365,9 @@ footer {
 
       <!-- Frontend -->
       <div class="skill-category">
-        <div class="category-icon">🎨</div>
+        <div class="category-icon" aria-hidden="true">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
         <div class="category-name">Frontend</div>
         <div class="skills-logos">
           <div class="skill-item">
@@ -1389,7 +1405,9 @@ footer {
 
       <!-- Bases de données -->
       <div class="skill-category">
-        <div class="category-icon">🗄️</div>
+        <div class="category-icon" aria-hidden="true">
+          <i class="fa-solid fa-database"></i>
+        </div>
         <div class="category-name" data-fr="Bases de données" data-en="Databases">Bases de données</div>
         <div class="skills-logos">
           <div class="skill-item">
